@@ -26,8 +26,8 @@ jules:
     ref: 2026.07.1
 
 lfric_apps:
-    source:
-    ref:
+    source: git@github.com:MichaelWhitall/lfric_apps.git
+    ref: vn3.2_comorph_progent_test
 
 lfric_core:
    source: git@github.com:MetOffice/lfric_core.git
