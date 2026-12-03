@@ -31,3 +31,16 @@ class vnXX_txxx(MacroUpgrade):
         # Add settings
         return config, self.reports
 """
+
+
+class vn33_t258(MacroUpgrade):
+    """Upgrade macro for ticket #258 by Mike Whitall."""
+
+    BEFORE_TAG = "vn3.3"
+    AFTER_TAG = "vn3.3_t258"
+
+    def upgrade(self, config, meta_config=None):
+        # Commands From: rose-meta/um-microphysics
+        # Blank macro needed due to meta-data changes.
+
+        return config, self.reports

@@ -20,13 +20,10 @@ class UpgradeError(Exception):
 
 """
 Copy this template and complete to add your macro
-
 class vnXX_txxx(MacroUpgrade):
     # Upgrade macro for <TICKET> by <Author>
-
     BEFORE_TAG = "vnX.X"
     AFTER_TAG = "vnX.X_txxx"
-
     def upgrade(self, config, meta_config=None):
         # Add settings
         return config, self.reports
@@ -34,14 +31,13 @@ class vnXX_txxx(MacroUpgrade):
 
 
 class vn33_t258(MacroUpgrade):
-    # Upgrade macro for Issue #258 by Mike Whitall
+    """Upgrade macro for ticket #258 by Mike Whitall."""
 
     BEFORE_TAG = "vn3.3"
     AFTER_TAG = "vn3.3_t258"
 
     def upgrade(self, config, meta_config=None):
-        # Add settings
-
+        # Commands From: rose-meta/um-microphysics
         # Blank macro needed due to meta-data changes.
 
         return config, self.reports
