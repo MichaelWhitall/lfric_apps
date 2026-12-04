@@ -26,7 +26,7 @@ jules:
     ref: 2026.11.1
 
 lfric_apps:
-    source: git@github.com:MetOffice/lfric_apps.git
+    source: git@github.com:MichaelWhitall/lfric_apps.git
     ref: casim_precfrac_test
 
 lfric_core:
