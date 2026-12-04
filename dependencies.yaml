@@ -26,8 +26,8 @@ jules:
     ref: 2026.11.1
 
 lfric_apps:
-    source:
-    ref:
+    source: git@github.com:MichaelWhitall/lfric_apps.git
+    ref: comorph_snow_test
 
 lfric_core:
     source: git@github.com:MetOffice/lfric_core.git
