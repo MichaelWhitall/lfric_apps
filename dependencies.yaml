@@ -18,16 +18,16 @@
 # local clone. These can be filled to set a different source if desired.
 
 casim:
-    source: git@github.com:MetOffice/casim.git
-    ref: 2026.11.1
+    source: git@github.com:MichaelWhitall/casim.git
+    ref: inhom_rain
 
 jules:
     source: git@github.com:MetOffice/jules.git
     ref: 2026.11.1
 
 lfric_apps:
-    source:
-    ref:
+    source: git@github.com:MichaelWhitall/lfric_apps.git
+    ref: casim_inhom_rain_test
 
 lfric_core:
     source: git@github.com:MetOffice/lfric_core.git
