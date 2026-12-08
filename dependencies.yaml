@@ -20,8 +20,6 @@
 casim:
     source: git@github.com:MetOffice/casim.git
     ref: 2026.07.1
-    source: git@github.com:iboutle/casim.git
-    ref: activation_fix
 
 jules:
     source: git@github.com:MetOffice/jules.git
@@ -32,8 +30,8 @@ lfric_apps:
     ref:
 
 lfric_core:
-   source: git@github.com:MetOffice/lfric_core.git
-   ref: 2026.07.1
+    source: git@github.com:MetOffice/lfric_core.git
+    ref: 2026.07.1
 
 moci:
     source: git@github.com:MetOffice/moci.git
