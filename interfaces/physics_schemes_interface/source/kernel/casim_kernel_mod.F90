@@ -136,6 +136,8 @@ contains
 !!                                     surface
 !> @param[in,out] superc_liq          Supercooled liquid cloud mass mixing ratio
 !> @param[in,out] superc_rain         Supercooled rain mass mixing ratio
+!> @param[out]    ls_qw_sink          Vertically-integrated sink of mv + ml
+!> @param[out]    ls_qw_srce          Vertically-integrated source of mv + ml
 !> @param[in]     ndf_wth             Number of degrees of freedom per cell for
 !!                                     potential temperature space
 !> @param[in]     undf_wth            Number unique of degrees of freedom for
