@@ -150,6 +150,8 @@ class vn32_t240(MacroUpgrade):
     def upgrade(self, config, meta_config=None):
         # Add settings
 
+        # CoMorph settings
+        nml = "namelist:comorph"
         self.add_setting(config, [nml,"cv_snow"], ".false.")
 
         return config, self.reports

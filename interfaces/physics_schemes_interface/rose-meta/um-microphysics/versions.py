@@ -49,7 +49,7 @@ class vn32_t258(MacroUpgrade):
 class vn32_t241(MacroUpgrade):
     # Upgrade macro for Issue#241 by Mike Whitall
 
-    BEFORE_TAG = "vn3.2"
+    BEFORE_TAG = "vn3.2_t258"
     AFTER_TAG = "vn3.2_t241"
 
     def upgrade(self, config, meta_config=None):
