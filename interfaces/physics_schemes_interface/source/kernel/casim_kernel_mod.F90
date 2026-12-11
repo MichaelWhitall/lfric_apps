@@ -208,6 +208,8 @@ contains
 !> @param[in]     acc_ins_du          Insoluble accumulation mode dust m.m.r.
 !> @param[in]     n_cor_ins           Insoluble coarse mode number mixing ratio
 !> @param[in]     cor_ins_du          Insoluble coarse mode dust m.m.r.
+!> @param[out]    ls_qw_sink          Vertically-integrated sink of mv + ml
+!> @param[out]    ls_qw_srce          Vertically-integrated source of mv + ml
 !> @param[in]     ndf_wth             Number of degrees of freedom per cell for
 !!                                     potential temperature space
 !> @param[in]     undf_wth            Number unique of degrees of freedom for

@@ -145,6 +145,8 @@ contains
 !> @param[in,out] sfsnow              Extra snow produced by Seeder Feeder scheme
 !> @param[in,out] refl_tot            Total (3d) radar reflectivity (dBZ)
 !> @param[in,out] refl_1km            Radar reflectivity at 1km above the surface
+!> @param[out]    ls_qw_sink          Vertically-integrated sink of mv + ml
+!> @param[out]    ls_qw_srce          Vertically-integrated source of mv + ml
 !> @param[in]     ndf_wth             Number of degrees of freedom per cell for
 !!                                     potential temperature space
 !> @param[in]     undf_wth            Number unique of degrees of freedom in segment for

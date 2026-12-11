@@ -315,6 +315,7 @@ contains
   !> @param[in]     ustar                Friction velocity
   !> @param[in]     ls_rain_2d           Large scale rain from twod_fields
   !> @param[in]     ls_snow_2d           Large scale snow from twod_fields
+  !> @param[out]    cv_qw_sink           Vertically-integrated sink of mv + ml
   !> @param[in,out] dcfl_conv            Increment to liquid cloud fraction from convection
   !> @param[in,out] dcff_conv            Increment to ice cloud fraction from convection
   !> @param[in,out] dbcf_conv            Increment to bulk cloud fraction from convection
