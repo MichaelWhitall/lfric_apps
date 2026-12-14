@@ -48,6 +48,7 @@ contains
   !>@param[in]     cloud_fields           Fields for cloud scheme
   !>@param[in]     aerosol_fields         Fields for the aerosol schemes
   !>@param[in]     turbulence_fields      Fields for turbulence scheme
+  !>@param[in,out] convection_fields      Fields for convection scheme
   !>@param[in]     mesh                   Current mesh
   !>@param[in,out] dmr_mphys      Mixing ratio increment due to microphysics
   !>@param[in,out] theta_inc      Potential temperature increment in wth space
@@ -57,7 +58,7 @@ contains
   subroutine casim_alg( config,                                                &
                         mr_n, theta, dry_rho_in_w3, derived_fields,            &
                         microphysics_fields, cloud_fields, aerosol_fields,     &
-                        turbulence_fields, mesh,                               &
+                        turbulence_fields, convection_fields, mesh,            &
                         dmr_mphys, theta_inc, dcfl, dcff, dbcf )
 
     use casim_kernel_mod, only: casim_kernel_type
@@ -80,6 +81,7 @@ contains
     type( field_collection_type ), intent(in)    :: cloud_fields
     type( field_collection_type ), intent(in)    :: aerosol_fields
     type( field_collection_type ), intent(in)    :: turbulence_fields
+    type( field_collection_type ), intent(in)    :: convection_fields
 
     type( field_type ), intent( inout ) :: dmr_mphys ( nummr )
     type( field_type ), intent( inout ) :: theta_inc
@@ -148,6 +150,8 @@ contains
     type( field_type ), pointer :: acc_ins_du
     type( field_type ), pointer :: n_cor_ins
     type( field_type ), pointer :: cor_ins_du
+
+    type( field_type ), pointer :: conv_prog_precip
 
     type( field_type ), pointer :: height_w3 => null()
     type( field_type ), pointer :: height_wth => null()
@@ -240,6 +244,8 @@ contains
 
     call turbulence_fields%get_field('wvar', wvar)
 
+    call convection_fields%get_field('conv_prog_precip', conv_prog_precip)
+
     ! Get large-scale moisture sink (passed elsewhere in the model)
     call microphysics_fields%get_field('ls_qw_sink',ls_qw_sink)
     ! Allocate space for large-scale moisture source
@@ -267,6 +273,7 @@ contains
                                      dmr_mphys(imr_ci), dmr_mphys(imr_r),      &
                                      dmr_mphys(imr_g), dmr_mphys(imr_s),       &
                                      dcfl, dcff, dbcf,                         &
+                                     conv_prog_precip,                         &
                                      ls_rain, ls_snow, ls_graup, lsca_2d,      &
                                      ls_rain_3d, ls_snow_3d, ls_graup_3d,      &
                                      autoconv, accretion, rim_cry, rim_agg,    &

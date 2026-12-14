@@ -141,10 +141,27 @@ class vn32_t776(MacroUpgrade):
         return config, self.reports
 
 
+class vn32_t844(MacroUpgrade):
+    # Upgrade macro for Issue#844 by Mike Whitall
+
+    BEFORE_TAG = "vn3.2_t776"
+    AFTER_TAG = "vn3.2_t844"
+
+    def upgrade(self, config, meta_config=None):
+        # Add settings
+
+        self.add_setting(config, [nml,"prog_ent_opt"], "'off'")
+        self.add_setting(config, [nml,"par_radius_ppn_min"], "0.0")
+        self.add_setting(config, [nml,"par_radius_ppn_pow"], "1.0")
+
+        nml = "namelist:convection"
+        self.add_setting(config, [nml,"tau_conv_prog_precip"], "10800.0")
+
+
 class vn32_t240(MacroUpgrade):
     # Upgrade macro for Issue#240 by Mike Whitall
 
-    BEFORE_TAG = "vn3.2_t776"
+    BEFORE_TAG = "vn3.2_t844"
     AFTER_TAG = "vn3.2_t240"
 
     def upgrade(self, config, meta_config=None):
