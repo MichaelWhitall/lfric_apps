@@ -36,7 +36,7 @@ private
 
 type, public, extends(kernel_type) :: casim_kernel_type
   private
-  type(arg_type) :: meta_args(68) = (/                                      &
+  type(arg_type) :: meta_args(70) = (/                                      &
        arg_type(GH_FIELD, GH_REAL, GH_READ,  WTHETA),                       & ! mv_wth
        arg_type(GH_FIELD, GH_REAL, GH_READ,  WTHETA),                       & ! ml_wth
        arg_type(GH_FIELD, GH_REAL, GH_READ,  WTHETA),                       & ! mi_wth
@@ -104,7 +104,9 @@ type, public, extends(kernel_type) :: casim_kernel_type
        arg_type(GH_FIELD, GH_REAL, GH_READ,  WTHETA),                       & ! n_acc_ins
        arg_type(GH_FIELD, GH_REAL, GH_READ,  WTHETA),                       & ! acc_ins_du
        arg_type(GH_FIELD, GH_REAL, GH_READ,  WTHETA),                       & ! n_cor_ins
-       arg_type(GH_FIELD, GH_REAL, GH_READ,  WTHETA)                        & ! cor_ins_du
+       arg_type(GH_FIELD, GH_REAL, GH_READ,  WTHETA),                       & ! cor_ins_du
+       arg_type(GH_FIELD, GH_REAL, GH_WRITE, ANY_DISCONTINUOUS_SPACE_1),    & ! ls_qw_sink
+       arg_type(GH_FIELD, GH_REAL, GH_WRITE, ANY_DISCONTINUOUS_SPACE_1)     & ! ls_qw_srce
        /)
    integer :: operates_on = CELL_COLUMN
 contains
@@ -193,6 +195,8 @@ contains
 !> @param[in]     acc_ins_du          Insoluble accumulation mode dust m.m.r.
 !> @param[in]     n_cor_ins           Insoluble coarse mode number mixing ratio
 !> @param[in]     cor_ins_du          Insoluble coarse mode dust m.m.r.
+!> @param[out]    ls_qw_sink          Vertically-integrated sink of mv + ml
+!> @param[out]    ls_qw_srce          Vertically-integrated source of mv + ml
 !> @param[in]     ndf_wth             Number of degrees of freedom per cell for
 !!                                     potential temperature space
 !> @param[in]     undf_wth            Number unique of degrees of freedom for
@@ -248,6 +252,7 @@ subroutine casim_code( nlayers,                     &
                        ait_ins_om,                  &
                        n_acc_ins, acc_ins_du,       &
                        n_cor_ins, cor_ins_du,       &
+                       ls_qw_sink, ls_qw_srce,      &
                        ndf_wth, undf_wth, map_wth,  &
                        ndf_w3,  undf_w3,  map_w3,   &
                        ndf_2d,  undf_2d,  map_2d    )
@@ -259,7 +264,7 @@ subroutine casim_code( nlayers,                     &
     ! UM modules
     !---------------------------------------
 
-    use timestep_mod,               only: timestep
+    use timestep_mod,               only: timestep, recip_timestep
 
     use atm_fields_bounds_mod,      only: pdims
 
@@ -372,11 +377,16 @@ subroutine casim_code( nlayers,                     &
     real(kind=r_def), pointer, intent(inout) :: superc_rain(:)
     real(kind=r_def), pointer, intent(inout) :: ls_graup_3d(:)
 
+    real(kind=r_def), intent(out) :: ls_qw_sink(:)
+    real(kind=r_def), intent(out) :: ls_qw_srce(:)
+
     integer(kind=i_def), intent(in), dimension(ndf_wth) :: map_wth
     integer(kind=i_def), intent(in), dimension(ndf_w3)  :: map_w3
     integer(kind=i_def), intent(in), dimension(ndf_2d)  :: map_2d
 
     ! Local variables for the kernel
+    real(r_def) :: dqw
+
     real(wp), dimension(nlayers,1,1) ::                                        &
          qv_casim, qc_casim, qr_casim, nc_casim, nr_casim,                     &
          m3r_casim, qi_casim, qs_casim, qg_casim, ni_casim,                    &
@@ -998,6 +1008,19 @@ subroutine casim_code( nlayers,                     &
         end do ! nlayers
       end if ! not assoc. superc_rain
     end if ! not assoc. either superc species
+
+    ! Vertical integrals of qw sink (precip formation) and source
+    ! (precip evaporation)
+    ls_qw_sink(map_2d(1)) = 0.0_r_def
+    ls_qw_srce(map_2d(1)) = 0.0_r_def
+    do k = 1, nlayers
+      dqw = ( dmv_wth(map_wth(1)+k) + dml_wth(map_wth(1)+k) )                  &
+            * rhodz_dry(1,1,k)
+      ls_qw_sink(map_2d(1)) = ls_qw_sink(map_2d(1)) + max(-dqw, 0.0_r_def)
+      ls_qw_srce(map_2d(1)) = ls_qw_srce(map_2d(1)) + max( dqw, 0.0_r_def)
+    end do
+    ls_qw_sink(map_2d(1)) = ls_qw_sink(map_2d(1)) * recip_timestep
+    ls_qw_srce(map_2d(1)) = ls_qw_srce(map_2d(1)) * recip_timestep
 
     ! CASIM deallocate diagnostics
     call deallocate_diagnostic_space()
